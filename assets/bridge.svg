@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Illustration of a steel truss railway bridge crossing a river between green banks">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8eeee"/><stop offset="1" stop-color="#f7ecd6"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa7a6"/><stop offset="1" stop-color="#1f6f78"/></linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <circle cx="980" cy="120" r="46" fill="#f6d79a"/>
+  <path d="M0 330 Q150 250 320 300 T640 280 T960 300 T1200 270 V520 H0Z" fill="#a9cdb4"/>
+  <path d="M0 360 Q200 300 420 340 T820 330 T1200 320 V520 H0Z" fill="#7fb08f"/>
+  <rect y="400" width="1200" height="120" fill="url(#water)"/>
+  <g stroke="#ffffff" stroke-opacity=".35" stroke-width="3" fill="none">
+    <path d="M80 440 h120 M300 470 h160 M620 450 h140 M880 480 h180 M520 500 h100"/>
+  </g>
+  <path d="M0 400 Q90 370 200 400 V520 H0Z" fill="#4f8f68"/>
+  <path d="M1200 400 Q1100 365 1000 400 V520 H1200Z" fill="#4f8f68"/>
+  <g fill="#6b5a4c">
+    <rect x="385" y="350" width="34" height="120"/><rect x="783" y="350" width="34" height="120"/>
+  </g>
+  <g stroke="#b5542b" stroke-width="9" fill="none" stroke-linejoin="round">
+    <path d="M150 350 H1050"/>
+    <path d="M200 350 L260 270 H540 L600 350 L660 270 H940 L1000 350"/>
+    <path d="M260 270 V350 M330 270 V350 M400 270 V350 M470 270 V350 M540 270 V350 M660 270 V350 M730 270 V350 M800 270 V350 M870 270 V350 M940 270 V350" stroke-width="6"/>
+    <path d="M260 350 L330 270 L400 350 L470 270 L540 350 M660 350 L730 270 L800 350 L870 270 L940 350" stroke-width="5"/>
+  </g>
+  <rect x="0" y="352" width="1200" height="8" fill="#3d3d3d"/>
+</svg>
