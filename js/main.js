@@ -66,3 +66,38 @@ if (chart) {
       '</div><div class="months">' + names.map((n) => `<div>${n}</div>`).join("") + "</div>";
   }
 }
+
+// Scroll progress bar and header shadow
+const progress = document.querySelector(".progress");
+const header = document.querySelector(".site-header");
+const onScroll = () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (progress) progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  if (header) header.classList.toggle("scrolled", window.scrollY > 10);
+};
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// Reveal elements as they scroll into view, with a small stagger inside grids
+const targets = document.querySelectorAll(
+  "main h2, main .lead, main section p, .card, .quick-links a, .facts, details, .gallery figure, .table-scroll, .chart, .map, .video, .filters"
+);
+targets.forEach((el) => {
+  if (el.closest(".lightbox") || el.closest(".card-body") || el.closest("details > div") || el.closest(".video p")) return;
+  el.classList.add("reveal");
+  const sibs = el.parentElement.matches(".grid, .quick-links, .gallery") ? [...el.parentElement.children] : null;
+  if (sibs) el.style.setProperty("--d", (sibs.indexOf(el) % 4) * 90 + "ms");
+});
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+}
+
+// Chart bars need an index for their staggered growth
+document.querySelectorAll(".bar").forEach((b, i) => b.style.setProperty("--i", i));

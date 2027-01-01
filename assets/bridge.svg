@@ -1,20 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Illustration of a steel truss railway bridge crossing a river between green banks">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Illustration of a train crossing a steel truss railway bridge over a river between green banks">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8eeee"/><stop offset="1" stop-color="#f7ecd6"/></linearGradient>
-    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa7a6"/><stop offset="1" stop-color="#1f6f78"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9ea"/><stop offset="1" stop-color="#f9ecd2"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63aeac"/><stop offset="1" stop-color="#18616a"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fbe3a8"/><stop offset="1" stop-color="#fbe3a8" stop-opacity="0"/></radialGradient>
   </defs>
+  <style>
+    .sun { animation: pulse 6s ease-in-out infinite; transform-origin: 980px 120px; }
+    .c1 { animation: drift 60s linear infinite; }
+    .c2 { animation: drift 90s linear infinite -40s; }
+    .c3 { animation: drift 75s linear infinite -20s; }
+    .train { animation: cross 16s linear infinite; }
+    .smoke circle { animation: puff 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .smoke circle:nth-child(2) { animation-delay: .8s; }
+    .smoke circle:nth-child(3) { animation-delay: 1.6s; }
+    .rip path { stroke-dasharray: 160 80; animation: flow 5s linear infinite; }
+    .rip path:nth-child(even) { animation-duration: 7s; }
+    .bird { animation: fly 22s linear infinite; }
+    .wing { animation: flap .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 50% { transform: scale(1.12); } }
+    @keyframes drift { from { transform: translateX(-350px); } to { transform: translateX(1300px); } }
+    @keyframes cross { from { transform: translateX(-900px); } to { transform: translateX(950px); } }
+    @keyframes puff { from { transform: translate(0,0) scale(.5); opacity: .8; } to { transform: translate(-46px,-46px) scale(2.2); opacity: 0; } }
+    @keyframes flow { to { stroke-dashoffset: -240; } }
+    @keyframes fly { from { transform: translate(-100px, 40px); } to { transform: translate(1300px, -60px); } }
+    @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
   <rect width="1200" height="520" fill="url(#sky)"/>
-  <circle cx="980" cy="120" r="46" fill="#f6d79a"/>
+  <circle class="sun" cx="980" cy="120" r="110" fill="url(#glow)"/>
+  <circle cx="980" cy="120" r="44" fill="#f6d28a"/>
+  <g fill="#ffffff" opacity=".85">
+    <g class="c1"><ellipse cx="120" cy="90" rx="70" ry="20"/><ellipse cx="160" cy="76" rx="44" ry="20"/></g>
+    <g class="c2"><ellipse cx="80" cy="160" rx="54" ry="15"/><ellipse cx="112" cy="150" rx="32" ry="15"/></g>
+    <g class="c3"><ellipse cx="60" cy="50" rx="46" ry="13"/></g>
+  </g>
+  <g class="bird" stroke="#4a5a5e" stroke-width="3" fill="none" stroke-linecap="round">
+    <path class="wing" d="M0 130 q8 -9 16 0 q8 -9 16 0"/>
+    <path class="wing" d="M40 150 q6 -7 12 0 q6 -7 12 0"/>
+  </g>
   <path d="M0 330 Q150 250 320 300 T640 280 T960 300 T1200 270 V520 H0Z" fill="#a9cdb4"/>
   <path d="M0 360 Q200 300 420 340 T820 330 T1200 320 V520 H0Z" fill="#7fb08f"/>
   <rect y="400" width="1200" height="120" fill="url(#water)"/>
-  <g stroke="#ffffff" stroke-opacity=".35" stroke-width="3" fill="none">
-    <path d="M80 440 h120 M300 470 h160 M620 450 h140 M880 480 h180 M520 500 h100"/>
+  <g class="rip" stroke="#ffffff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M0 430 H1200"/><path d="M0 455 H1200"/><path d="M0 478 H1200"/><path d="M0 502 H1200"/>
   </g>
   <path d="M0 400 Q90 370 200 400 V520 H0Z" fill="#4f8f68"/>
   <path d="M1200 400 Q1100 365 1000 400 V520 H1200Z" fill="#4f8f68"/>
-  <g fill="#6b5a4c">
-    <rect x="385" y="350" width="34" height="120"/><rect x="783" y="350" width="34" height="120"/>
+  <g fill="#6b5a4c"><rect x="385" y="350" width="34" height="120"/><rect x="783" y="350" width="34" height="120"/></g>
+  <g class="train">
+    <g class="smoke" fill="#ffffff"><circle cx="742" cy="296" r="9"/><circle cx="742" cy="296" r="9"/><circle cx="742" cy="296" r="9"/></g>
+    <g fill="#14484f">
+      <rect x="440" y="316" width="92" height="30" rx="5"/><rect x="540" y="316" width="92" height="30" rx="5"/>
+      <rect x="640" y="316" width="70" height="30" rx="5"/><path d="M714 346 V322 h40 l22 14 v10Z"/><rect x="734" y="304" width="14" height="20" rx="2"/>
+    </g>
+    <g fill="#f6e3b5">
+      <rect x="450" y="322" width="16" height="11" rx="2"/><rect x="474" y="322" width="16" height="11" rx="2"/><rect x="498" y="322" width="16" height="11" rx="2"/>
+      <rect x="550" y="322" width="16" height="11" rx="2"/><rect x="574" y="322" width="16" height="11" rx="2"/><rect x="598" y="322" width="16" height="11" rx="2"/>
+      <rect x="650" y="322" width="16" height="11" rx="2"/><rect x="674" y="322" width="16" height="11" rx="2"/>
+    </g>
+    <g fill="#2b2b2b"><circle cx="462" cy="348" r="5"/><circle cx="510" cy="348" r="5"/><circle cx="562" cy="348" r="5"/><circle cx="610" cy="348" r="5"/><circle cx="662" cy="348" r="5"/><circle cx="694" cy="348" r="5"/><circle cx="730" cy="348" r="5"/><circle cx="760" cy="348" r="5"/></g>
   </g>
   <g stroke="#b5542b" stroke-width="9" fill="none" stroke-linejoin="round">
     <path d="M150 350 H1050"/>
