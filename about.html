@@ -8,78 +8,130 @@
 <meta name="description" content="A visitor guide to the Bidor River Railway Bridge in Bidor, Perak, Malaysia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
+<div class="progress-line" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Bidor River <span>Railway Bridge</span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="things-to-do.html">Things to Do</a></li><li><a href="local-cuisine.html">Local Cuisine</a></li><li><a href="visitor-information.html">Visitor Information</a></li><li><a href="credits.html">Credits</a></li></ul></nav>
+<nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-mark"><i class="bi bi-train-front-fill"></i></span>
+      <span>Bidor River Bridge<small>Bidor, Perak</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><i class="bi bi-list fs-4"></i></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto gap-lg-1"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="about.html" aria-current="page">About</a></li><li class="nav-item"><a class="nav-link" href="things-to-do.html">Things to Do</a></li><li class="nav-item"><a class="nav-link" href="local-cuisine.html">Local Cuisine</a></li><li class="nav-item"><a class="nav-link" href="visitor-information.html">Visitor Information</a></li><li class="nav-item"><a class="nav-link" href="credits.html">Credits</a></li></ul>
+    </div>
   </div>
-</header>
+</nav>
 <main id="main">
-<div class="page-title"><div class="wrap"><h1>About the Destination</h1><p>Where the bridge is, how it came to be, and what is around it.</p></div></div>
-<section>
-  <div class="wrap cols">
-    <div>
-      <h2>Geography</h2>
-      <p class="todo">Where the bridge sits: the river, the town, the district, the landscape around it, and how far it is from the nearest big towns. (About 100 words.)</p>
-      <h2 style="margin-top:28px">Historical and cultural significance</h2>
-      <p class="todo">When and why the bridge was built, what the railway meant to Bidor, and what the bridge means to local people today. Cite where each fact came from. (About 150 words.)</p>
-      <h2 style="margin-top:28px">Attractions and points of interest</h2>
-      <p class="todo">What a visitor can actually see at the bridge and close by. Mention the details you know from being there. (About 150 words.)</p>
-      <h2 style="margin-top:28px">Accommodation options</h2>
-      <p class="todo">The kinds of places to stay in and near Bidor, with a rough idea of price and distance from the bridge. (About 100 words.)</p>
-    </div>
-    <aside class="facts" aria-label="Quick facts">
-      <h3>Quick facts</h3>
-      <dl>
-        <dt>Location</dt><dd>Bidor, Batang Padang District, Perak</dd>
-        <dt>River</dt><dd>Bidor River (Sungai Bidor)</dd>
-        <dt>Year built</dt><dd class="todo">Add year and source.</dd>
-        <dt>Bridge type</dt><dd class="todo">Add type and length.</dd>
-        <dt>Entry fee</dt><dd class="todo">Add fee or "Free".</dd>
-        <dt>Best time to visit</dt><dd class="todo">Add time of day or season.</dd>
-      </dl>
-    </aside>
+<header class="page-hero">
+  <div class="hero-media"><img src="assets/bridge.svg" alt=""><img src="images/hero.jpg" alt="" onerror="this.remove()"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">About</li></ol></nav>
+    <h1>About the Destination</h1>
+    <p class="lead mb-0">Where the bridge is, how it came to be, and what is around it.</p>
   </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>Find it on the map</h2>
-    <p class="todo">The map below is centred on Bidor town. Move it to the bridge itself: open openstreetmap.org, find the bridge, choose Share, tick "Include marker", and paste the new HTML over this iframe.</p>
-    <div class="map" style="margin-top:14px">
-      <iframe title="Map of Bidor, Perak" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=101.255%2C4.095%2C101.320%2C4.135&amp;layer=mapnik"></iframe>
-    </div>
-    <p><small>Map data from OpenStreetMap contributors.</small></p>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>Photo gallery</h2>
-    <p class="todo">Put your photos in the images folder, then replace each grey box with &lt;img src="images/your-file.jpg" alt="what the photo shows"&gt; and write a caption with the credit.</p>
-    <div class="gallery" style="margin-top:14px">
-      <figure><button type="button">Photo 1</button><figcaption>Caption and credit</figcaption></figure>
-      <figure><button type="button">Photo 2</button><figcaption>Caption and credit</figcaption></figure>
-      <figure><button type="button">Photo 3</button><figcaption>Caption and credit</figcaption></figure>
-      <figure><button type="button">Photo 4</button><figcaption>Caption and credit</figcaption></figure>
+  <svg class="curve" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 V40 Q360 0 720 30 T1440 20 V70Z"/></svg>
+</header>
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <div class="reveal"><span class="eyebrow"><i class="bi bi-compass"></i>The story</span>
+        <h2 class="title">Get to know the <span>bridge</span></h2></div>
+        <div class="reveal"><h3 class="sub" id="geography"><i class="bi bi-globe-asia-australia"></i>Geography</h3>
+        <p class="todo">Where the bridge sits: the river, the town, the district, the landscape around it, and how far it is from the nearest big towns. (About 100 words.)</p></div>
+        <div class="reveal"><h3 class="sub" id="history"><i class="bi bi-hourglass-split"></i>Historical and cultural significance</h3>
+        <p class="todo">When and why the bridge was built, what the railway meant to Bidor, and what the bridge means to local people today. Cite where each fact came from. (About 150 words.)</p></div>
+        <div class="reveal"><h3 class="sub" id="attractions"><i class="bi bi-binoculars"></i>Attractions and points of interest</h3>
+        <p class="todo">What a visitor can actually see at the bridge and close by. Mention the details you know from being there. (About 150 words.)</p></div>
+        <div class="reveal"><h3 class="sub" id="stay"><i class="bi bi-house-heart"></i>Accommodation options</h3>
+        <p class="todo">The kinds of places to stay in and near Bidor, with a rough idea of price and distance from the bridge. (About 100 words.)</p></div>
+      </div>
+      <div class="col-lg-4">
+        <aside class="facts-card reveal from-right" aria-label="Quick facts">
+          <h3>Quick facts</h3>
+          <ul class="list-unstyled mb-0">
+            <li><i class="bi bi-geo-alt"></i><div><small>Location</small>Bidor, Batang Padang District, Perak</div></li>
+            <li><i class="bi bi-water"></i><div><small>River</small>Bidor River (Sungai Bidor)</div></li>
+            <li><i class="bi bi-calendar-event"></i><div><small>Year built</small><span class="todo">Add year and source</span></div></li>
+            <li><i class="bi bi-rulers"></i><div><small>Bridge type</small><span class="todo">Add type and length</span></div></li>
+            <li><i class="bi bi-ticket-perforated"></i><div><small>Entry fee</small><span class="todo">Add fee or Free</span></div></li>
+            <li><i class="bi bi-sunrise"></i><div><small>Best time to visit</small><span class="todo">Add</span></div></li>
+          </ul>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
-<div class="lightbox" role="dialog" aria-label="Enlarged photo"><button class="close" aria-label="Close">&times;</button><div><img src="" alt=""><p></p></div></div>
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><i class="bi bi-compass"></i>Gallery</span>
+      <h2 class="title">The bridge in <span>pictures</span></h2><p class="todo text-start">Put your photos in the images folder. In each tile, replace the coloured box with &lt;div class="ph"&gt;&lt;img src="images/your-file.jpg" alt="what the photo shows"&gt;&lt;/div&gt; and write the caption with its credit. Photos open larger when selected.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="reveal zoom" tabindex="0"><div class="ph "><span><i class="bi bi-image"></i>Add photo</span></div><figcaption>Caption and photo credit</figcaption></figure>
+      <figure class="reveal zoom" tabindex="0"><div class="ph w"><span><i class="bi bi-image"></i>Add photo</span></div><figcaption>Caption and photo credit</figcaption></figure>
+      <figure class="reveal zoom" tabindex="0"><div class="ph v"><span><i class="bi bi-image"></i>Add photo</span></div><figcaption>Caption and photo credit</figcaption></figure>
+      <figure class="reveal zoom" tabindex="0"><div class="ph g"><span><i class="bi bi-image"></i>Add photo</span></div><figcaption>Caption and photo credit</figcaption></figure>
+      <figure class="reveal zoom" tabindex="0"><div class="ph w"><span><i class="bi bi-image"></i>Add photo</span></div><figcaption>Caption and photo credit</figcaption></figure>
+      <figure class="reveal zoom" tabindex="0"><div class="ph "><span><i class="bi bi-image"></i>Add photo</span></div><figcaption>Caption and photo credit</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="bi bi-compass"></i>Location</span>
+      <h2 class="title">Find it on the <span>map</span></h2><p class="todo">The map is centred on Bidor town. Move it to the bridge: on openstreetmap.org find the bridge, choose Share, tick Include marker, and paste the new HTML over this iframe.</p>
+    </div>
+    <div class="frame reveal zoom"><iframe title="Map of Bidor, Perak" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=101.255%2C4.095%2C101.320%2C4.135&amp;layer=mapnik"></iframe></div>
+  </div>
+</section>
+<div class="modal fade" id="lightbox" tabindex="-1" aria-label="Enlarged photo" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content">
+    <button type="button" class="btn-close btn-close-white ms-auto mb-2" data-bs-dismiss="modal" aria-label="Close"></button>
+    <img src="" alt=""><p></p>
+  </div></div>
+</div>
 
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <div>Bidor River Railway Bridge visitor guide. A student project for PBW2073 Technical Writing, UNIMAS.</div>
-    <div><a href="credits.html">Image and media credits</a></div>
+  <svg class="curve" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 V40 Q360 0 720 30 T1440 20 V70Z"/></svg>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <a class="navbar-brand mb-3" href="index.html"><span class="brand-mark"><i class="bi bi-train-front-fill"></i></span><span>Bidor River Bridge<small>Bidor, Perak</small></span></a>
+        <p class="mb-0">A visitor guide to the Bidor River Railway Bridge. A student project for PBW2073 Technical Writing, Universiti Malaysia Sarawak.</p>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h4>Explore</h4>
+        <ul class="list-unstyled mb-0"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="things-to-do.html">Things to Do</a></li><li><a href="local-cuisine.html">Local Cuisine</a></li><li><a href="visitor-information.html">Visitor Information</a></li><li><a href="credits.html">Credits</a></li></ul>
+      </div>
+      <div class="col-6 col-lg-4">
+        <h4>Plan ahead</h4>
+        <ul class="list-unstyled mb-0">
+          <li><a href="visitor-information.html#transport"><i class="bi bi-signpost-2 me-2"></i>Getting there</a></li>
+          <li><a href="visitor-information.html#emergency"><i class="bi bi-telephone me-2"></i>Emergency contacts</a></li>
+          <li><a href="visitor-information.html#climate"><i class="bi bi-cloud-sun me-2"></i>Climate</a></li>
+          <li><a href="credits.html"><i class="bi bi-camera me-2"></i>Image and media credits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>Bidor River Railway Bridge visitor guide</span>
+      <span>Map data from OpenStreetMap contributors</span>
+    </div>
   </div>
 </footer>
-<button class="btn to-top" aria-label="Back to top">Top</button>
+<button class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="vendor/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

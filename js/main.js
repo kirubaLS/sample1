@@ -1,21 +1,23 @@
-// Mobile menu
-const toggle = document.querySelector(".nav-toggle");
-const nav = document.querySelector(".nav");
-if (toggle && nav) {
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", open);
-  });
-}
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Back to top button
+// Navigation bar, progress line, back to top and hero parallax
+const nav = document.querySelector(".site-nav");
+const progress = document.querySelector(".progress-line");
 const toTop = document.querySelector(".to-top");
-if (toTop) {
-  window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 500));
-  toTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
-}
+const heroMedia = document.querySelector(".hero-media");
+const onScroll = () => {
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  nav?.classList.toggle("solid", y > 40);
+  toTop?.classList.toggle("show", y > 600);
+  if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  if (heroMedia && !reduceMotion && y < window.innerHeight) heroMedia.style.transform = `translateY(${y * 0.28}px)`;
+};
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+toTop?.addEventListener("click", () => window.scrollTo({ top: 0 }));
 
-// Filter buttons (Things to Do, Local Cuisine)
+// Filter pills (Things to Do, Local Cuisine)
 document.querySelectorAll(".filters").forEach((group) => {
   const items = document.querySelectorAll(group.dataset.target + " [data-cat]");
   group.addEventListener("click", (e) => {
@@ -27,25 +29,36 @@ document.querySelectorAll(".filters").forEach((group) => {
   });
 });
 
-// Gallery lightbox
-const lightbox = document.querySelector(".lightbox");
-if (lightbox) {
-  const big = lightbox.querySelector("img");
-  const cap = lightbox.querySelector("p");
-  document.querySelectorAll(".gallery button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const img = btn.querySelector("img");
-      if (!img) return;
-      big.src = img.src;
-      big.alt = img.alt;
-      cap.textContent = btn.parentElement.querySelector("figcaption")?.textContent || "";
-      lightbox.classList.add("open");
-      lightbox.querySelector(".close").focus();
-    });
+// Gallery lightbox (Bootstrap modal). Only opens for tiles that hold a real photo.
+const lightboxEl = document.querySelector("#lightbox");
+if (lightboxEl) {
+  const modal = new bootstrap.Modal(lightboxEl);
+  const open = (fig) => {
+    const img = fig.querySelector("img");
+    if (!img) return;
+    lightboxEl.querySelector("img").src = img.src;
+    lightboxEl.querySelector("img").alt = img.alt;
+    lightboxEl.querySelector("p").textContent = fig.querySelector("figcaption")?.textContent || "";
+    modal.show();
+  };
+  document.querySelectorAll(".gallery-grid figure").forEach((fig) => {
+    fig.addEventListener("click", () => open(fig));
+    fig.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(fig); } });
   });
-  const close = () => lightbox.classList.remove("open");
-  lightbox.addEventListener("click", (e) => { if (e.target === lightbox || e.target.classList.contains("close")) close(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+}
+
+// 3D tilt on cards (mouse only)
+if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".tilt").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transition = "transform .08s linear, box-shadow .5s";
+      el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-8px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.style.transition = ""; el.style.transform = ""; });
+  });
 }
 
 // Climate chart.
@@ -56,48 +69,30 @@ const RAINFALL_MM = [null, null, null, null, null, null, null, null, null, null,
 const chart = document.querySelector("#climate-chart");
 if (chart) {
   if (RAINFALL_MM.some((v) => v === null)) {
-    chart.innerHTML = '<p class="todo">Add the 12 monthly rainfall figures to RAINFALL_MM in js/main.js and the chart will draw itself here.</p>';
+    chart.innerHTML = '<p class="todo mb-0">Add the 12 monthly rainfall figures to RAINFALL_MM in js/main.js and the chart will draw itself here.</p>';
   } else {
     const max = Math.max(...RAINFALL_MM);
     const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     chart.innerHTML =
       '<div class="bars" role="img" aria-label="Bar chart of average monthly rainfall in millimetres">' +
-      RAINFALL_MM.map((v) => `<div class="bar" style="height:${(v / max) * 85}%"><span>${v}</span></div>`).join("") +
+      RAINFALL_MM.map((v, i) => `<div class="bar" style="height:${(v / max) * 100}%;--i:${i}"><span>${v}</span></div>`).join("") +
       '</div><div class="months">' + names.map((n) => `<div>${n}</div>`).join("") + "</div>";
   }
 }
 
-// Scroll progress bar and header shadow
-const progress = document.querySelector(".progress");
-const header = document.querySelector(".site-header");
-const onScroll = () => {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  if (progress) progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-  if (header) header.classList.toggle("scrolled", window.scrollY > 10);
-};
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-// Reveal elements as they scroll into view, with a small stagger inside grids
-const targets = document.querySelectorAll(
-  "main h2, main .lead, main section p, .card, .quick-links a, .facts, details, .gallery figure, .table-scroll, .chart, .map, .video, .filters"
-);
-targets.forEach((el) => {
-  if (el.closest(".lightbox") || el.closest(".card-body") || el.closest("details > div") || el.closest(".video p")) return;
-  el.classList.add("reveal");
-  const sibs = el.parentElement.matches(".grid, .quick-links, .gallery") ? [...el.parentElement.children] : null;
-  if (sibs) el.style.setProperty("--d", (sibs.indexOf(el) % 4) * 90 + "ms");
+// Reveal on scroll. Items inside a Bootstrap row arrive one after another.
+document.querySelectorAll(".reveal").forEach((el) => {
+  const row = el.closest(".row, .gallery-grid, .timeline");
+  if (row && !el.style.getPropertyValue("--d")) {
+    const sibs = [...row.querySelectorAll(".reveal")];
+    el.style.setProperty("--d", (sibs.indexOf(el) % 4) * 110 + "ms");
+  }
 });
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 } else {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
 }
-
-// Chart bars need an index for their staggered growth
-document.querySelectorAll(".bar").forEach((b, i) => b.style.setProperty("--i", i));

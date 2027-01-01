@@ -8,50 +8,139 @@
 <meta name="description" content="A visitor guide to the Bidor River Railway Bridge in Bidor, Perak, Malaysia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
+<div class="progress-line" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Bidor River <span>Railway Bridge</span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="things-to-do.html">Things to Do</a></li><li><a href="local-cuisine.html">Local Cuisine</a></li><li><a href="visitor-information.html" aria-current="page">Visitor Information</a></li><li><a href="credits.html">Credits</a></li></ul></nav>
+<nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-mark"><i class="bi bi-train-front-fill"></i></span>
+      <span>Bidor River Bridge<small>Bidor, Perak</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><i class="bi bi-list fs-4"></i></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto gap-lg-1"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="things-to-do.html">Things to Do</a></li><li class="nav-item"><a class="nav-link" href="local-cuisine.html">Local Cuisine</a></li><li class="nav-item"><a class="nav-link active" href="visitor-information.html" aria-current="page">Visitor Information</a></li><li class="nav-item"><a class="nav-link" href="credits.html">Credits</a></li></ul>
+    </div>
   </div>
-</header>
+</nav>
 <main id="main">
-<div class="page-title"><div class="wrap"><h1>Visitor Information</h1><p>Practical details to know before and during your visit.</p></div></div>
-<section>
-  <div class="wrap">
-    <h2>Before you go</h2>
-    <p class="lead">Select a heading to open it.</p>
-    <details open><summary>Transportation</summary><div><p class="todo">How to reach Bidor by car, bus and train, and how to get from town to the bridge. Include travel times and rough fares.</p></div></details>
-    <details><summary>Accommodation</summary><div><p class="todo">Places to stay with price ranges and how to book. Keep it consistent with the About page.</p></div></details>
-    <details><summary>Local emergency contact numbers</summary><div><p class="todo">A table of numbers for police, fire and rescue, ambulance, the nearest hospital or clinic, and the local police station. Check every number against an official source.</p></div></details>
-    <details><summary>Language and communication</summary><div><p class="todo">Languages spoken locally, a few useful phrases, and mobile coverage near the bridge.</p></div></details>
-    <details><summary>Local etiquette and customs</summary><div><p class="todo">What visitors should know about behaviour, dress, photography and railway safety around the bridge.</p></div></details>
-    <details><summary>Tourist information centres</summary><div><p class="todo">The nearest official tourist information centre with address, phone number and opening hours.</p></div></details>
+<header class="page-hero">
+  <div class="hero-media"><img src="assets/bridge.svg" alt=""><img src="images/hero.jpg" alt="" onerror="this.remove()"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Visitor Information</li></ol></nav>
+    <h1>Visitor Information</h1>
+    <p class="lead mb-0">Practical details to know before and during your visit.</p>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 V40 Q360 0 720 30 T1440 20 V70Z"/></svg>
+</header>
+<section class="section-sm" style="margin-top:-20px">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg reveal"><a class="tile" href="#transport"><i class="bi bi-signpost-2"></i><span>Transportation</span></a></div>
+      <div class="col-6 col-md-4 col-lg reveal"><a class="tile" href="#accommodation"><i class="bi bi-house-heart"></i><span>Accommodation</span></a></div>
+      <div class="col-6 col-md-4 col-lg reveal"><a class="tile" href="#emergency"><i class="bi bi-telephone"></i><span>Emergency contacts</span></a></div>
+      <div class="col-6 col-md-4 col-lg reveal"><a class="tile" href="#language"><i class="bi bi-translate"></i><span>Language</span></a></div>
+      <div class="col-6 col-md-4 col-lg reveal"><a class="tile" href="#etiquette"><i class="bi bi-people"></i><span>Etiquette</span></a></div>
+      <div class="col-6 col-md-4 col-lg reveal"><a class="tile" href="#centres"><i class="bi bi-info-circle"></i><span>Info centres</span></a></div>
+      <div class="col-6 col-md-4 col-lg reveal"><a class="tile" href="#climate"><i class="bi bi-cloud-sun"></i><span>Climate</span></a></div>
+    </div>
   </div>
 </section>
-<section>
-  <div class="wrap">
-    <h2>Local climate throughout the year</h2>
-    <p class="todo">Describe the weather across the year, the wetter and drier months, and the best months to visit. Name the source of your figures.</p>
-    <h3 style="margin-top:18px">Average monthly rainfall (mm)</h3>
-    <div class="chart" id="climate-chart"></div>
+<section class="section pt-4">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="section-head reveal">
+      <span class="eyebrow"><i class="bi bi-compass"></i>Before you go</span>
+      <h2 class="title">The <span>essentials</span></h2><p>Select a topic to open it.</p>
+    </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion" id="info">
+      <div class="accordion-item reveal" id="transport">
+        <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c-transport" aria-expanded="true" aria-controls="c-transport"><i class="bi bi-signpost-2"></i>Transportation</button></h3>
+        <div id="c-transport" class="accordion-collapse collapse show" data-bs-parent="#info"><div class="accordion-body"><p class="todo mb-0">How to reach Bidor by car, bus and train, and how to get from town to the bridge. Include travel times and rough fares.</p></div></div>
+      </div>
+      <div class="accordion-item reveal" id="accommodation">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-accommodation" aria-expanded="false" aria-controls="c-accommodation"><i class="bi bi-house-heart"></i>Accommodation</button></h3>
+        <div id="c-accommodation" class="accordion-collapse collapse" data-bs-parent="#info"><div class="accordion-body"><p class="todo mb-0">Places to stay with price ranges and how to book. Keep it consistent with the About page.</p></div></div>
+      </div>
+      <div class="accordion-item reveal" id="emergency">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-emergency" aria-expanded="false" aria-controls="c-emergency"><i class="bi bi-telephone"></i>Local emergency contact numbers</button></h3>
+        <div id="c-emergency" class="accordion-collapse collapse" data-bs-parent="#info"><div class="accordion-body"><p class="todo mb-0">A table of numbers for police, fire and rescue, ambulance, the nearest hospital or clinic, and the local police station. Check every number against an official source.</p></div></div>
+      </div>
+      <div class="accordion-item reveal" id="language">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-language" aria-expanded="false" aria-controls="c-language"><i class="bi bi-translate"></i>Language and communication</button></h3>
+        <div id="c-language" class="accordion-collapse collapse" data-bs-parent="#info"><div class="accordion-body"><p class="todo mb-0">Languages spoken locally, a few useful phrases, and mobile coverage near the bridge.</p></div></div>
+      </div>
+      <div class="accordion-item reveal" id="etiquette">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-etiquette" aria-expanded="false" aria-controls="c-etiquette"><i class="bi bi-people"></i>Local etiquette and customs</button></h3>
+        <div id="c-etiquette" class="accordion-collapse collapse" data-bs-parent="#info"><div class="accordion-body"><p class="todo mb-0">What visitors should know about behaviour, dress, photography and railway safety around the bridge.</p></div></div>
+      </div>
+      <div class="accordion-item reveal" id="centres">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-centres" aria-expanded="false" aria-controls="c-centres"><i class="bi bi-info-circle"></i>Tourist information centres</button></h3>
+        <div id="c-centres" class="accordion-collapse collapse" data-bs-parent="#info"><div class="accordion-body"><p class="todo mb-0">The nearest official tourist information centre with address, phone number and opening hours.</p></div></div>
+      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-dark" id="climate">
+  <span class="blob b"></span>
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal from-left">
+        <span class="eyebrow"><i class="bi bi-cloud-sun"></i>Weather</span>
+        <h2 class="title">Local climate <span>through the year</span></h2>
+        <p class="todo">Describe the weather across the year, the wetter and drier months, and the best months to visit. Name the source of your figures.</p>
+      </div>
+      <div class="col-lg-7 reveal from-right">
+        <div class="chart-card text-dark">
+          <h3 class="h5 mb-3" style="font-family:Poppins,sans-serif;font-weight:600">Average monthly rainfall (mm)</h3>
+          <div id="climate-chart"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <div>Bidor River Railway Bridge visitor guide. A student project for PBW2073 Technical Writing, UNIMAS.</div>
-    <div><a href="credits.html">Image and media credits</a></div>
+  <svg class="curve" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 V40 Q360 0 720 30 T1440 20 V70Z"/></svg>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <a class="navbar-brand mb-3" href="index.html"><span class="brand-mark"><i class="bi bi-train-front-fill"></i></span><span>Bidor River Bridge<small>Bidor, Perak</small></span></a>
+        <p class="mb-0">A visitor guide to the Bidor River Railway Bridge. A student project for PBW2073 Technical Writing, Universiti Malaysia Sarawak.</p>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h4>Explore</h4>
+        <ul class="list-unstyled mb-0"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="things-to-do.html">Things to Do</a></li><li><a href="local-cuisine.html">Local Cuisine</a></li><li><a href="visitor-information.html">Visitor Information</a></li><li><a href="credits.html">Credits</a></li></ul>
+      </div>
+      <div class="col-6 col-lg-4">
+        <h4>Plan ahead</h4>
+        <ul class="list-unstyled mb-0">
+          <li><a href="visitor-information.html#transport"><i class="bi bi-signpost-2 me-2"></i>Getting there</a></li>
+          <li><a href="visitor-information.html#emergency"><i class="bi bi-telephone me-2"></i>Emergency contacts</a></li>
+          <li><a href="visitor-information.html#climate"><i class="bi bi-cloud-sun me-2"></i>Climate</a></li>
+          <li><a href="credits.html"><i class="bi bi-camera me-2"></i>Image and media credits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>Bidor River Railway Bridge visitor guide</span>
+      <span>Map data from OpenStreetMap contributors</span>
+    </div>
   </div>
 </footer>
-<button class="btn to-top" aria-label="Back to top">Top</button>
+<button class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="vendor/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

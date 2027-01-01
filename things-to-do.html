@@ -8,104 +8,143 @@
 <meta name="description" content="A visitor guide to the Bidor River Railway Bridge in Bidor, Perak, Malaysia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
+<div class="progress-line" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Bidor River <span>Railway Bridge</span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="things-to-do.html" aria-current="page">Things to Do</a></li><li><a href="local-cuisine.html">Local Cuisine</a></li><li><a href="visitor-information.html">Visitor Information</a></li><li><a href="credits.html">Credits</a></li></ul></nav>
+<nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-mark"><i class="bi bi-train-front-fill"></i></span>
+      <span>Bidor River Bridge<small>Bidor, Perak</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><i class="bi bi-list fs-4"></i></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto gap-lg-1"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="about.html">About</a></li><li class="nav-item"><a class="nav-link active" href="things-to-do.html" aria-current="page">Things to Do</a></li><li class="nav-item"><a class="nav-link" href="local-cuisine.html">Local Cuisine</a></li><li class="nav-item"><a class="nav-link" href="visitor-information.html">Visitor Information</a></li><li class="nav-item"><a class="nav-link" href="credits.html">Credits</a></li></ul>
+    </div>
   </div>
-</header>
+</nav>
 <main id="main">
-<div class="page-title"><div class="wrap"><h1>Things to Do</h1><p>Activities and experiences at the bridge and around Bidor.</p></div></div>
-<section>
-  <div class="wrap">
-    <h2>Activities</h2>
-    <p class="todo">One short paragraph that introduces the range of things to do. Then fill in each card below. Add or delete cards as needed and change the category names to suit.</p>
-    <div class="filters" data-target="#activities" role="group" aria-label="Filter"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="bridge" aria-pressed="false">At the bridge</button><button type="button" data-filter="nature" aria-pressed="false">Nature</button><button type="button" data-filter="town" aria-pressed="false">In town</button></div>
-    <div class="grid" id="activities">
-      <article class="card" data-cat="bridge">
-        <div class="thumb">Photo</div>
-        <div class="card-body">
-          <span class="tag">At the bridge</span>
-          <h3>Activity name</h3>
-          <p class="todo">What the activity involves, how long it takes, what to bring, and one tip only a local would know.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="nature">
-        <div class="thumb">Photo</div>
-        <div class="card-body">
-          <span class="tag">Nature</span>
-          <h3>Activity name</h3>
-          <p class="todo">What the activity involves, the best time for it, and one tip only a local would know.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="town">
-        <div class="thumb">Photo</div>
-        <div class="card-body">
-          <span class="tag">In town</span>
-          <h3>Activity name</h3>
-          <p class="todo">What visitors do here, opening hours or cost, and one tip only a local would know.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="bridge">
-        <div class="thumb">Photo</div>
-        <div class="card-body">
-          <span class="tag">At the bridge</span>
-          <h3>Activity name</h3>
-          <p class="todo">What the activity involves, how long it takes, what to bring, and one tip only a local would know.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="nature">
-        <div class="thumb">Photo</div>
-        <div class="card-body">
-          <span class="tag">Nature</span>
-          <h3>Activity name</h3>
-          <p class="todo">What the activity involves, the best time for it, and one tip only a local would know.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="town">
-        <div class="thumb">Photo</div>
-        <div class="card-body">
-          <span class="tag">In town</span>
-          <h3>Activity name</h3>
-          <p class="todo">What visitors do here, opening hours or cost, and one tip only a local would know.</p>
-        </div>
-      </article>
+<header class="page-hero">
+  <div class="hero-media"><img src="assets/bridge.svg" alt=""><img src="images/hero.jpg" alt="" onerror="this.remove()"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Things to Do</li></ol></nav>
+    <h1>Things to Do</h1>
+    <p class="lead mb-0">Activities and experiences at the bridge and around Bidor.</p>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 V40 Q360 0 720 30 T1440 20 V70Z"/></svg>
+</header>
+<section class="section">
+  <span class="blob a"></span>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="bi bi-compass"></i>Experiences</span>
+      <h2 class="title">Pick your kind of <span>day out</span></h2><p class="todo">One short paragraph that introduces the range of things to do. Then fill in each card. Add or delete cards as needed and rename the categories to suit.</p>
+    </div>
+    <div class="filters reveal" data-target="#activities" role="group" aria-label="Filter"><button type="button" data-filter="all" aria-pressed="true"><i class="bi bi-grid"></i>All</button><button type="button" data-filter="bridge" aria-pressed="false"><i class="bi bi-train-front"></i>At the bridge</button><button type="button" data-filter="nature" aria-pressed="false"><i class="bi bi-tree"></i>Nature</button><button type="button" data-filter="town" aria-pressed="false"><i class="bi bi-shop"></i>In town</button></div>
+    <div class="row g-4" id="activities">
+      <div class="col-md-6 col-lg-4 reveal" data-cat="bridge">
+        <article class="place-card tilt">
+          <div class="ph "><span class="chip"><i class="bi bi-train-front"></i>At the bridge</span><span><i class="bi bi-image"></i>Add photo</span></div>
+          <div class="body"><h3>Activity name</h3><p class="todo mb-0">What the activity involves, how long it takes, what to bring, and one tip only a local would know.</p></div>
+          <div class="meta"><span><i class="bi bi-clock"></i><span class="todo">Duration</span></span><span><i class="bi bi-cash-coin"></i><span class="todo">Cost</span></span></div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-cat="nature">
+        <article class="place-card tilt">
+          <div class="ph g"><span class="chip"><i class="bi bi-tree"></i>Nature</span><span><i class="bi bi-image"></i>Add photo</span></div>
+          <div class="body"><h3>Activity name</h3><p class="todo mb-0">What the activity involves, the best time for it, and one tip only a local would know.</p></div>
+          <div class="meta"><span><i class="bi bi-clock"></i><span class="todo">Duration</span></span><span><i class="bi bi-cash-coin"></i><span class="todo">Cost</span></span></div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-cat="town">
+        <article class="place-card tilt">
+          <div class="ph w"><span class="chip"><i class="bi bi-shop"></i>In town</span><span><i class="bi bi-image"></i>Add photo</span></div>
+          <div class="body"><h3>Activity name</h3><p class="todo mb-0">What visitors do here, opening hours or cost, and one tip only a local would know.</p></div>
+          <div class="meta"><span><i class="bi bi-clock"></i><span class="todo">Duration</span></span><span><i class="bi bi-cash-coin"></i><span class="todo">Cost</span></span></div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-cat="bridge">
+        <article class="place-card tilt">
+          <div class="ph "><span class="chip"><i class="bi bi-train-front"></i>At the bridge</span><span><i class="bi bi-image"></i>Add photo</span></div>
+          <div class="body"><h3>Activity name</h3><p class="todo mb-0">What the activity involves, how long it takes, what to bring, and one tip only a local would know.</p></div>
+          <div class="meta"><span><i class="bi bi-clock"></i><span class="todo">Duration</span></span><span><i class="bi bi-cash-coin"></i><span class="todo">Cost</span></span></div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-cat="nature">
+        <article class="place-card tilt">
+          <div class="ph g"><span class="chip"><i class="bi bi-tree"></i>Nature</span><span><i class="bi bi-image"></i>Add photo</span></div>
+          <div class="body"><h3>Activity name</h3><p class="todo mb-0">What the activity involves, the best time for it, and one tip only a local would know.</p></div>
+          <div class="meta"><span><i class="bi bi-clock"></i><span class="todo">Duration</span></span><span><i class="bi bi-cash-coin"></i><span class="todo">Cost</span></span></div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-cat="town">
+        <article class="place-card tilt">
+          <div class="ph w"><span class="chip"><i class="bi bi-shop"></i>In town</span><span><i class="bi bi-image"></i>Add photo</span></div>
+          <div class="body"><h3>Activity name</h3><p class="todo mb-0">What visitors do here, opening hours or cost, and one tip only a local would know.</p></div>
+          <div class="meta"><span><i class="bi bi-clock"></i><span class="todo">Duration</span></span><span><i class="bi bi-cash-coin"></i><span class="todo">Cost</span></span></div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
-<section>
-  <div class="wrap">
-    <h2>Suggested day plan</h2>
-    <div class="table-scroll">
-    <table>
-      <caption class="todo">Fill in a simple one day itinerary from your own experience of the area.</caption>
-      <thead><tr><th scope="col">Time</th><th scope="col">What to do</th><th scope="col">Where</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Morning</th><td></td><td></td></tr>
-        <tr><th scope="row">Midday</th><td></td><td></td></tr>
-        <tr><th scope="row">Afternoon</th><td></td><td></td></tr>
-        <tr><th scope="row">Evening</th><td></td><td></td></tr>
-      </tbody>
-    </table>
+<section class="section section-tint">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="section-head reveal">
+      <span class="eyebrow"><i class="bi bi-compass"></i>Itinerary</span>
+      <h2 class="title">A suggested <span>day plan</span></h2>
+    </div>
+        <div class="ph g reveal zoom" style="aspect-ratio:4/3;border-radius:26px;box-shadow:var(--shadow-lg)"><span><i class="bi bi-image"></i>Add photo</span></div>
+      </div>
+      <div class="col-lg-7">
+        <ol class="timeline">
+          <li class="reveal"><span class="dot"><i class="bi bi-sunrise"></i></span><div class="box"><h3>Morning</h3><p class="todo mb-0">What to do and where, from your own experience of the area.</p></div></li>
+          <li class="reveal"><span class="dot"><i class="bi bi-sun"></i></span><div class="box"><h3>Midday</h3><p class="todo mb-0">What to do and where, from your own experience of the area.</p></div></li>
+          <li class="reveal"><span class="dot"><i class="bi bi-cloud-sun"></i></span><div class="box"><h3>Afternoon</h3><p class="todo mb-0">What to do and where, from your own experience of the area.</p></div></li>
+          <li class="reveal"><span class="dot"><i class="bi bi-moon-stars"></i></span><div class="box"><h3>Evening</h3><p class="todo mb-0">What to do and where, from your own experience of the area.</p></div></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <div>Bidor River Railway Bridge visitor guide. A student project for PBW2073 Technical Writing, UNIMAS.</div>
-    <div><a href="credits.html">Image and media credits</a></div>
+  <svg class="curve" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 V40 Q360 0 720 30 T1440 20 V70Z"/></svg>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <a class="navbar-brand mb-3" href="index.html"><span class="brand-mark"><i class="bi bi-train-front-fill"></i></span><span>Bidor River Bridge<small>Bidor, Perak</small></span></a>
+        <p class="mb-0">A visitor guide to the Bidor River Railway Bridge. A student project for PBW2073 Technical Writing, Universiti Malaysia Sarawak.</p>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h4>Explore</h4>
+        <ul class="list-unstyled mb-0"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="things-to-do.html">Things to Do</a></li><li><a href="local-cuisine.html">Local Cuisine</a></li><li><a href="visitor-information.html">Visitor Information</a></li><li><a href="credits.html">Credits</a></li></ul>
+      </div>
+      <div class="col-6 col-lg-4">
+        <h4>Plan ahead</h4>
+        <ul class="list-unstyled mb-0">
+          <li><a href="visitor-information.html#transport"><i class="bi bi-signpost-2 me-2"></i>Getting there</a></li>
+          <li><a href="visitor-information.html#emergency"><i class="bi bi-telephone me-2"></i>Emergency contacts</a></li>
+          <li><a href="visitor-information.html#climate"><i class="bi bi-cloud-sun me-2"></i>Climate</a></li>
+          <li><a href="credits.html"><i class="bi bi-camera me-2"></i>Image and media credits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>Bidor River Railway Bridge visitor guide</span>
+      <span>Map data from OpenStreetMap contributors</span>
+    </div>
   </div>
 </footer>
-<button class="btn to-top" aria-label="Back to top">Top</button>
+<button class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="vendor/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
